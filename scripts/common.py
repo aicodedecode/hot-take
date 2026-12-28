@@ -1,7 +1,7 @@
 # Blender (Cycles) toolbox: studio, materials and shapes shared by every render job
 import bpy,math,random,sys,os
 HERE=os.path.dirname(os.path.abspath(__file__));SKILL=os.path.dirname(HERE)
-WORK=os.path.abspath(os.environ.get('WORK','work'));OUT=WORK+'/out/';os.makedirs(OUT,exist_ok=True)
+WORK=os.path.abspath(os.environ.get('WORK',SKILL+'/work'));OUT=WORK+'/out/';os.makedirs(OUT,exist_ok=True)
 DRAFT=float(os.environ.get('QUALITY','1'))   # 0.2 = quick noisy preview, 1 = final
 from mathutils import Vector,noise,Euler
 import numpy as np

@@ -1,0 +1,86 @@
+{
+ "brand": "Hot Take",
+ "menu": [
+  "Shades",
+  "The pour",
+  "Refills",
+  "Apologies"
+ ],
+ "button": "Pick a fight",
+ "hero": {
+  "title": [
+   "Say it",
+   "louder."
+  ],
+  "text": [
+   "Lipstick for people who were",
+   "asked to calm down."
+  ]
+ },
+ "melt": {
+  "title": [
+   "Melt it",
+   "down."
+  ],
+  "text": [
+   "Red wax, held at 176°F",
+   "until it stops arguing."
+  ]
+ },
+ "pour": {
+  "title": [
+   "Pour it",
+   "hot."
+  ],
+  "text": [
+   "One mold. One shot.",
+   "No second opinions."
+  ]
+ },
+ "set": {
+  "title": [
+   "Let it",
+   "set."
+  ],
+  "text": [
+   "Twenty minutes in the cold.",
+   "It comes out sharper."
+  ]
+ },
+ "mess": {
+  "title": [
+   "Make",
+   "a mess."
+  ],
+  "text": []
+ },
+ "shades": {
+  "title": [
+   "Pick",
+   "a side."
+  ],
+  "list": [
+   [
+    "Hot Take",
+    "#a60614"
+   ],
+   [
+    "Bad Idea",
+    "#c4365f"
+   ],
+   [
+    "Last Word",
+    "#43080f"
+   ]
+  ]
+ },
+ "footer": "Hot Take is a made-up lipstick brand, and everything you see is 3D.",
+ "bag": "Bag (1)",
+ "list_title": "Apologies: 0",
+ "list": [
+  "It will get on your teeth.",
+  "It will get on their collar.",
+  "It will not come out of the couch.",
+  "You will buy it again."
+ ]
+}

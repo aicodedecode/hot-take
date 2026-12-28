@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title></title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title></title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 18V9l12-6v15z' fill='%23a60614'/%3E%3Cpath d='M8 18h16v12H8z' fill='%231d0a0b'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Instrument Sans";src:url(instrument-sans-wdth.woff2);font-weight:400 700;font-stretch:75% 100%}
@@ -34,9 +33,9 @@ const F=Array(C.n).fill(0),cv=$('#cv'),g=cv.getContext('2d'),story=$('#story');l
 // F holds the downloaded files, B the few frames around the current one, unpacked ahead of time so scrolling never waits for them
 const B=new Map(),busy=new Set(),name=i=>`frames/${String(i).padStart(3,'0')}.webp`;
 const unpack=b=>self.createImageBitmap?createImageBitmap(b):new Promise((r,x)=>{const m=new Image;m.onload=()=>r(m);m.onerror=x;m.src=URL.createObjectURL(b)});
-function ahead(){const c=Math.round(cur*C.fps),d=(vel||to-cur)<0?-1:1,st=Math.max(1,Math.round(Math.abs(vel)*C.fps/60)),want=[c];for(let k=1;k<=10;k++){want.push(c+k*d*st);if(k<4)want.push(c-k*d*st)}
- if(B.size>16)for(const i of[...B.keys()].sort((a,b)=>Math.abs(b-c)-Math.abs(a-c)).slice(0,B.size-16)){const b=B.get(i);B.delete(i);b.close&&b.close()}
- for(const i of want){if(busy.size>3)break;if(F[i]&&!B.has(i)&&!busy.has(i)){busy.add(i);unpack(F[i]).then(b=>{B.set(i,b);dirty=true},()=>{F[i]=0}).finally(()=>{busy.delete(i);ahead()})}}}
+function ahead(){const c=Math.round((Math.abs(to-cur)>.1?to:cur)*C.fps),d=(vel||to-cur)<0?-1:1,st=Math.max(1,Math.round(Math.abs(vel)*C.fps/60)),want=[c];for(let k=1;k<=14;k++){want.push(c+k*d*st);if(k<6)want.push(c-k*d*st)}
+ if(B.size>40)for(const i of[...B.keys()].sort((a,b)=>Math.abs(b-c)-Math.abs(a-c)).slice(0,B.size-40)){const b=B.get(i);B.delete(i);b.close&&b.close()}
+ for(const i of want){if(busy.size>6)break;if(F[i]&&!B.has(i)&&!busy.has(i)){busy.add(i);unpack(F[i]).then(b=>{B.set(i,b);dirty=true},()=>{F[i]=0}).finally(()=>{busy.delete(i);ahead()})}}}
 const load=async(i,n=0)=>{try{const r=await fetch(name(i));if(!r.ok)throw 0;F[i]=await r.blob();ahead()}catch{if(n<3){await new Promise(r=>setTimeout(r,500*2**n));return load(i,n+1)}}};
 const mixer=document.createElement('canvas'),mg=mixer.getContext('2d');
 // between two frames they are blended, so slow scrolling doesn't step
@@ -45,7 +44,7 @@ function frame(f){let a=Math.min(C.n-1,Math.floor(f+1e-3)),z=a+1;if(!B.has(a)&&B
 // shades: the next one is dragged across the page like a stroke
 const SH=C.shades.list.map((s,i)=>{const b=add($('#pick'),'button',''),d=document.createElement('i');d.style.background=s[1];b.append(d,s[0]);b.setAttribute('aria-pressed',i===0);b.onclick=()=>pick(i);const m=new Image;return{b,m,c:s[1]}});let shade=0,old=0,wipe=1,wt=0;
 function pick(i){if(i===shade)return;old=shade;shade=i;wipe=still?1:0;wt=performance.now();SH.forEach((q,j)=>q.b.setAttribute('aria-pressed',j===i));document.documentElement.style.setProperty('--shade',SH[i].c);dirty=true}
-(async()=>{await load(0);const q=[];for(const s of[16,8,4,2,1])for(let i=0;i<C.n;i+=s)if(!q.includes(i))q.push(i);q.shift();SH.forEach((q,i)=>{q.m.onload=()=>dirty=true;q.m.src=`shade${i}.webp`});await Promise.all(Array.from({length:8},async()=>{while(q.length)await load(q.shift())}))})();
+(async()=>{await load(0);const q=[];for(const s of[16,8,4,2,1])for(let i=0;i<C.n;i+=s)if(!q.includes(i))q.push(i);q.shift();SH.forEach((q,i)=>{q.m.onload=()=>dirty=true;q.m.src=`shade${i}.webp`});await Promise.all(Array.from({length:10},async()=>{while(q.length)await load(q.shift())}))})();
 const focus=t=>mix(mix(mix(mix(mix(C.focus[0],C.focus[1],io(t,1.45,2.15)),C.focus[2],io(t,3.45,4.15)),C.focus[3],io(t,T.set+.1,T.set+1.05)),C.focus[4],io(t,7.5,8.1)),C.focus[5],io(t,9.95,10.6));
 function draw(t){const im=frame((t-C.start)*C.fps);if(!im)return;const w=cv.width,h=cv.height,tall=h>w,iw=im.width,ih=im.height;let s=Math.max(h/ih,w/iw),x=Math.min(0,Math.max(w-iw*s,w/2-iw*s*focus(t)/1600)),y=(h-ih*s)*.85;g.imageSmoothingQuality='high';
  if(tall){ // phones: liquid and paint fill the screen, the other scenes sit in the lower part with the ground continued upwards

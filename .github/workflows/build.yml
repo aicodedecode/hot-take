@@ -47,10 +47,14 @@ jobs:
           set -eo pipefail
           FAST=false
           if [ -f artifact.tar ]; then
-            BEFORE="${{ github.event.before }}"
-            if [ ${#BEFORE} -eq 40 ]; then
-              N=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- scripts | wc -l)
-              if [ "$N" -eq 0 ]; then FAST=true; fi
+            if [[ "${{ github.event.head_commit.message }}" == *"[full]"* ]]; then
+              echo "the commit message says [full]: rendering fresh"
+            else
+              BEFORE="${{ github.event.before }}"
+              if [ ${#BEFORE} -eq 40 ]; then
+                N=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- scripts | wc -l)
+                if [ "$N" -eq 0 ]; then FAST=true; fi
+              fi
             fi
           fi
           echo "fast=$FAST" >> "$GITHUB_OUTPUT"
@@ -77,29 +81,34 @@ jobs:
           curl -sfSL -A "Mozilla/5.0" -o assets/fonts/instrument-sans-wdth.woff2 "https://fonts.gstatic.com/s/instrumentsans/v4/pxicypc9vsFDm051Uf6KVwgkfoSbT2lB.woff2"
           test "$(stat -c%s assets/fonts/instrument-sans-wdth.woff2)" -gt 10000
       - uses: actions/setup-python@v5
-        if: steps.keys.outputs.cache-hit != 'true'
         with:
           python-version: '3.11'
       - name: Install dependencies
-        if: steps.keys.outputs.cache-hit != 'true'
         run: |
           set -eo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends libxfixes3 libxi6 libxxf86vm1 libxrender1 libxrandr2 libxinerama1 libxcursor1 libxkbcommon0 libegl1 libgl1 libgomp1 libsm6 libice6 ffmpeg
           pip install bpy==5.0.1 opencv-python-headless numpy pillow playwright
           python3 -m playwright install chromium
-      - name: Render the keys
-        if: steps.keys.outputs.cache-hit != 'true'
+      - name: Build the film and the page
         shell: bash
         run: |
           set -eo pipefail
           export THREADS=4
           python3 scripts/render_all.py --web 2>&1 | tee build.log
-      - name: Stamp the keys
+      - name: Check the page is complete
         run: |
           set -eo pipefail
           test -d work/keys
+          test -f work/web/index.html
+          test -d work/web/frames
+          test "$(ls work/web/frames | wc -l)" -gt 100
           echo "${{ hashFiles('scripts/**', 'config.json') }}" > work/build-stamp.txt
+      - name: Upload the rendered site
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-site
+          path: work/web
       - name: Save the build log if the render failed
         if: failure()
         run: |
@@ -152,23 +161,24 @@ jobs:
           open('site/index.html', 'w', encoding='utf-8').write(tpl.replace('/*CONFIG*/{}', json.dumps(new, ensure_ascii=False)))
           print('rebuilt index.html from the previous frames and the new config')
           PY
-      - name: Restore the rendered keys
+      - name: Pick up the freshly rendered site
         if: needs.prep.outputs.fast != 'true'
-        uses: actions/cache/restore@v4
+        uses: actions/download-artifact@v4
         with:
-          path: |
-            work
-            assets/fonts
-          key: web-keys-${{ hashFiles('scripts/**', 'config.json') }}
-      - name: Export the page from the keys
+          name: rendered-site
+          path: site
+      - name: Stage and check the freshly rendered site
         if: needs.prep.outputs.fast != 'true'
         run: |
           set -eo pipefail
-          test -d work/keys
-          test -f assets/fonts/instrument-sans-wdth.woff2
-          pip install opencv-python-headless numpy
-          python3 scripts/export_web.py site
-          cp work/build-stamp.txt site/ || true
+          if [ ! -f site/index.html ] && [ -f site/work/web/index.html ]; then
+            echo "the artifact carried the work/web prefix; moving it up"
+            mkdir site_fresh && mv site/work/web/. site_fresh/ && rm -rf site && mv site_fresh site
+          fi
+          test -f site/index.html
+          test -d site/frames
+          test "$(ls site/frames | wc -l)" -gt 100
+          echo "the rendered site is ready: $(ls site/frames | wc -l) frames"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

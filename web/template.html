@@ -1,56 +1,68 @@
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Hot Take</title><style>/*CONFIG*/
-@font-face{font-family:Inst;font-weight:400 700;font-stretch:75% 100%;src:url(instrument-sans-wdth.woff2)}
-*{margin:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{font:400 clamp(14px,1.6vw,24px)/1.4 Inst;color:#1d0a0b;background:#f6e9dc}
-#s{position:fixed;inset:0;overflow:hidden}#f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;will-change:contents}
-#n{position:fixed;top:0;left:0;right:0;display:flex;gap:min(4vw,60px);align-items:center;padding:16px 3.2vw;mix-blend-mode:normal;z-index:9}
-#b{font-weight:700;font-stretch:75%;letter-spacing:-.03em;font-size:1.5em}.m{display:flex;gap:2em;font-size:.82em;opacity:.9}
-#k{margin-left:auto;font-weight:600;font-size:.85em;border:0;border-radius:99px;padding:.55em 1.1em;cursor:pointer;font-family:inherit}
-.c{position:fixed;inset:0;padding:8vh 3.2vw;z-index:5;visibility:hidden;opacity:0;transition:opacity .5s}
-.c.on{visibility:visible;opacity:1}.t{font-weight:700;font-stretch:75%;letter-spacing:-.04em;font-size:clamp(2.6em,7.4vw,6.6em);line-height:.84}
-.c p{margin-top:1.1em;font-size:1.05em;max-width:17em}
-#m{position:fixed;left:3.2vw;bottom:7vh;z-index:5;max-width:20em}.m2{font-size:.92em;opacity:.92}
-#u{position:fixed;left:3.2vw;bottom:2.4vh;display:flex;gap:10px;z-index:9}#u button{display:flex;gap:.55em;align-items:center;font:600 .8em/1 Inst;padding:.8em 1.05em;border-radius:99px;border:0;cursor:pointer;background:#f6e9dc;color:#1d0a0b;transition:transform .2s,background .3s,color .3s,box-shadow .3s;box-shadow:0 1px 8px rgba(60,10,10,.25)}#u button i{width:1.05em;height:1.05em;border-radius:50%;background:var(--s);box-shadow:inset 0 0 0 2px #f6e9dc66}#u button.o{background:transparent;color:#f6e9dc;box-shadow:inset 0 0 0 2px #f6e9dc}#u button:hover{transform:translateY(-2px)}#u button.on{background:#f6e9dc;color:#1d0a0b}
-footer{padding:12vh 3.2vw 8vh;font-size:.9em;opacity:.9}</style></head><body>
-<nav id=n><div id=b>Hot Take</div><div class=m></div><button id=k>Pick a fight</button></nav>
-<div id=s><img id=f alt="" src="frames/000.webp" fetchpriority=high decoding=async draggable=false></div>
-<section id=story class="c on"><h1 class=t></h1><p></p></section>
-<div id=m><div class=t></div><p class=m2></p></div>
-<div id=pick><div id=u></div></div><footer id=more></footer>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title></title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 18V9l12-6v15z' fill='%23a60614'/%3E%3Cpath d='M8 18h16v12H8z' fill='%231d0a0b'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Instrument Sans";src:url(instrument-sans-wdth.woff2);font-weight:400 700;font-stretch:75% 100%}
+:root{--cream:#f6e9dc;--ink:#1d0a0b;--ground:#efe0d1;--shade:#a60614}*{box-sizing:border-box;margin:0}body{background:var(--ground);color:var(--ink);font:500 18px/1.4 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.brand{font-stretch:75%;font-weight:700;letter-spacing:-.035em;word-spacing:.07em;line-height:1.04}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+#story{height:1300vh}#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--ground)}#shade{position:absolute;inset:0;opacity:0;background:linear-gradient(rgba(24,2,3,.9) 14%,transparent 58%)}canvas{position:absolute;inset:0;width:100%;height:100%}
+header{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:32px;padding:24px clamp(18px,3.6vw,60px);transition:color .3s}header.cream{color:var(--cream)}.brand{font-size:34px}nav{display:flex;gap:32px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:99px;background:var(--ink);color:var(--cream);font-weight:600;transition:background .3s,color .3s}header .btn{margin-left:auto}header.cream .btn{background:var(--cream);color:var(--ink)}
+#fit{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;pointer-events:none}#fit>*{position:absolute}#fit a{pointer-events:auto}#hero h1{position:absolute;left:0;white-space:nowrap;font-size:300px;line-height:236px}#hero .b{color:var(--cream)}
+.s{position:absolute;opacity:0;visibility:hidden}.s h2{font-size:clamp(60px,10.6vw,190px);line-height:.92;white-space:nowrap}.s p,#hero p{font-size:clamp(18px,1.65vw,27px);margin-top:22px}.l{left:4.6vw;top:50%;translate:0 -50%}.r{left:55vw;top:46%;translate:0 -50%}.low{top:auto;bottom:6vh;translate:none}.cream{color:var(--cream)}
+#mess h2{font-size:clamp(80px,19.4vw,350px);line-height:.92}
+#pick{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}#pick button{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 22px 0 14px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--cream);font-weight:600;transition:background .25s,color .25s}#pick button[aria-pressed=true]{background:var(--cream);color:var(--ink)}#pick i{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px var(--cream)}
+#more{background:var(--shade);color:var(--cream);transition:background .5s;padding:clamp(64px,9vw,140px) 4.6vw;display:grid;gap:40px}#more h2{font-size:clamp(56px,9vw,150px)}#more ul{list-style:none;padding:0;border-top:2px solid}#more li{padding:18px 0;border-bottom:2px solid;font-size:clamp(20px,2.4vw,34px)}footer{background:var(--ink);color:var(--cream);padding:30px 4.6vw}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:3/2){#pick{max-width:33vw}}@media(max-aspect-ratio:1/1){nav{display:none}.l,.r,.low{left:20px;right:20px;top:96px;bottom:auto;translate:none}.s h2{font-size:23vw}#mess h2{font-size:27vw}.s p{margin-top:14px}#pick{margin-top:20px;gap:8px}#pick button{padding:0 16px 0 10px}#hero p{font-size:32px!important;line-height:38px!important}#hero .btn{font-size:30px!important;min-height:78px!important;margin-top:16px!important;padding:0 40px}}
+</style></head><body>
+<section id="story" aria-label="How the lipstick is made"><div id="stage"><canvas id="cv" role="img" aria-label="A lipstick being melted, poured, set and smeared across the page as you scroll"></canvas>
+<div id="shade"></div><header><a class="brand" href="#"></a><nav></nav><a class="btn" id="bag" href="#more"></a></header>
+<div id="fit"><div id="hero" style="left:60px;top:0"><h1 class="a" style="top:159px;transform-origin:0 227px"></h1><h1 class="b" style="top:411px" aria-hidden="false"></h1><div style="position:absolute;top:706px;white-space:nowrap"><p style="margin:0;font-size:26px;line-height:33px"></p><a class="btn" style="margin-top:22px;font-size:21px;min-height:58px" href="#more"></a></div></div></div>
+<div class="s l low cream" id="melt"><h2></h2><p></p></div><div class="s l" id="pour"><h2></h2><p></p></div><div class="s r" id="set"><h2></h2><p></p></div><div class="s l cream" id="mess"><h2></h2></div><div class="s l cream" id="shades"><h2></h2><div id="pick" role="group" aria-label="Shades"></div></div></div></section>
+<section id="more"><h2></h2><ul></ul></section><footer></footer>
 <script>
-const C=/*CONFIG*/{};
-const L=document.getElementById('f'),co={frames:'frames/%03d.webp',start:C.start||.35,fps:C.fps||18,end:(C.start||.35)+(C.n-1)/(C.fps||18)};
-const d=decodeURIComponent(location.pathname.split('/').slice(0,-1).join('/')+'/');
-const R=window.devicePixelRatio||1;const match=new URLSearchParams(location.search).get('w');
-function pick(){const v=[720,960,1280,1600].find(q=>q>=innerWidth*Math.min(R,2)*.55)||1280;return match?v:match||v}
-let W=pick();const B=new Set();let X=0,Y=0,t=-1,last=0,z=0;
-function F(k){if(B.has(k))return;const i=new Image();i.decoding='async';i.src=d+co.frames.replace('%03d',String(k).padStart(3,'0'));B.add(k)}
-for(let k=0;k<4;k++)F(k);const skip=(C.t?.mess||8)-(C.start||.35),sc=co.fps*skip;const live=()=>t<sc;
-addEventListener('pointerdown',()=>F(sc),{once:true});
-function D(){const h=innerHeight,s=Math.max(0,scrollY-s.offsetTop)/Math.max(1,s.offsetHeight-h);X=h/innerWidth<1.05?h/1600:h/900;return s*(co.end-co.start)+co.start}
-s=document.getElementById('story');
-function show(t){const k=Math.max(0,Math.min(C.n-1,Math.round((t-co.start)*co.fps)));if(k==z)return;z=k;if(k%2==0)for(let j=-4;j<=8;j+=2)F(k+j);const p=d+co.frames.replace('%03d',String(k).padStart(3,'0'));const q=L.dataset.src==p;L.dataset.src=p;if(!q)L.src=p}
-let N=["Shades","The pour","Refills","Apologies"];document.querySelector('.m').innerHTML=N.map(q=>`<span>${q}</span>`).join('')
-document.getElementById('b').textContent=C.brand;document.getElementById('k').textContent=C.button;
-document.querySelector('#story h1').innerHTML=(C.hero.title||[]).join('<br>');document.querySelector('#story p').innerHTML=(C.hero.text||[]).join('<br>');
-document.querySelector('#m .t').textContent=C.melt&&C.melt.title?C.melt.title.join(' '):'';document.querySelector('#m .m2').innerHTML=(C.melt&&C.melt.text||[]).join('<br>');
-document.getElementById('more').textContent=C.footer||'';
-const P=[C.pour&&C.pour.title?C.pour.title:'Pour it hot.',C.set&&C.set.title?C.set.title:'Let it set.',C.mess&&C.mess.title?C.mess.title:'Make a mess.'];
-function A(){const q=C.shades&&C.shades.list||[];const u=document.getElementById('u');u.innerHTML='';q.forEach(([n,c],i)=>{const b=document.createElement('button');b.innerHTML=`<i style="--s:${c}"></i>${n}`;b.style.setProperty('--s',c);if(i==0)b.className='on';b.onclick=()=>{document.querySelectorAll('#u button').forEach(x=>x.classList.remove('on'));b.classList.add('on');sw(i)};u.appendChild(b)})}
-A();
-function sw(i){const u=new URL(location);u.searchParams.set('c',i);history.replaceState(null,'',u);const k=Math.round((X-1)/2)*2;for(let j=0;j<C.n;j+=2)F(j+(k>0?1:0))}
-const c0=+new URLSearchParams(location.search).get('c')||0;if(c0)sw(c0),A();
-const io=x=>x<0?0:x>1?1:x*x*(3-2*x),E=.35,D=10.65;
-const seg=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))),mix=(a,b,k)=>a+(b-a)*k,ss=(t,a,b)=>io(seg(t,a,b));
-const stops=[[s=>ss(t,1.45,2.15),'#story'],[s=>ss(t,3.45,4.15),'#m'],[s=>s,'#story'],[s=>ss(t,10.35,10.7),'#story']];
-let tmr;addEventListener('scroll',()=>{t=D();show(t);if(!live()&&t>sc){const f=Math.round(sc);const p=d+co.frames.replace('%03d',String(f).padStart(3,'0'));if(L.dataset.src!=p){L.dataset.src=p;L.src=p}}
- const q=[t<3.45?(C.hero.title||[]).join(' '):t<7.95?(C.melt&&C.melt.title?C.melt.title.join(' '):''):C.mess&&C.mess.title?C.mess.title.join(' '):''];
- const on=t>1.45&&t<2.15&&s1()<1?'story':(t>3.45&&t<4.15&&s2()<1?'m':(t>10.35?'story':''));
- document.getElementById('story').classList.toggle('on',on=='story');document.getElementById('m').classList.toggle('on',on=='m')},{passive:true});
-function s1(){return io(seg(t,1.45,2.15))}function s2(){return io(seg(t,3.45,4.15))}
-const u2=document.getElementById('u');new MutationObserver(()=>{}).observe(u2,{childList:true});
-addEventListener('resize',()=>{const q=pick();if(q!=W){W=q;for(let j=0;j<C.n;j+=2)F(j);X=innerHeight/innerWidth<1.05?innerHeight/1600:innerHeight/900;t=D();show(t)}})
-function load(){const i=new Image();i.onload=()=>{const j=new Image();j.onload=()=>{L.src=j.src;L.dataset.src=j.src};j.src=d+co.frames.replace('%03d','001')};i.src=L.src}
-load();
-const y=()=>{const h=innerHeight;X=h/innerWidth<1.05?h/1600:h/900};y();
-</script>
-</body></html>
+{const C=/*CONFIG*/{},$=q=>document.querySelector(q),cl=x=>Math.min(1,Math.max(0,x)),ss=(t,a,b)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)},io=(t,a,b)=>{const x=cl((t-a)/(b-a));return x<.5?4*x**3:1-(2-2*x)**3/2},mix=(a,b,k)=>a+(b-a)*k;
+const lines=(e,a)=>[].concat(a).forEach((x,i)=>{if(i)e.append(document.createElement('br'));e.append(x)}),add=(p,t,x)=>{const e=document.createElement(t);e.textContent=x;p.append(e);return e},T=C.t;
+document.title=$('.brand').textContent=C.brand;C.menu.forEach(m=>add($('nav'),'a',m).href='#more');$('#bag').textContent=C.bag;$('#hero .a').textContent=C.hero.title[0];$('#hero .b').textContent=C.hero.title[1];lines($('#hero p'),C.hero.text);$('#hero .btn').textContent=C.button;
+for(const k of['melt','pour','set','mess','shades']){lines($(`#${k} h2`),C[k].title);const p=$(`#${k} p`);if(p&&C[k].text)lines(p,C[k].text)}
+$('#more h2').textContent=C.list_title;C.list.forEach(x=>add($('#more ul'),'li',x));$('footer').textContent=C.footer;
+// text: in, in, out, out in seconds, on the same clock as the frames
+const X={melt:[1.95,2.3,3.4,3.65],pour:[4,4.35,5.55,5.8],set:[6.72,7.0,7.4,7.6],mess:[T.mess+.62,T.mess+.95,9.95,10.3],shades:[10.35,10.7,99,100]};
+const F=Array(C.n).fill(0),cv=$('#cv'),g=cv.getContext('2d'),story=$('#story');let cur=0,to=0,vel=0,goal=0,moved=0,last=-1,dirty=true,prev=0,range=1;
+// F holds the downloaded files, B the few frames around the current one, unpacked ahead of time so scrolling never waits for them
+const B=new Map(),busy=new Set(),name=i=>`frames/${String(i).padStart(3,'0')}.webp`;
+const unpack=b=>self.createImageBitmap?createImageBitmap(b):new Promise((r,x)=>{const m=new Image;m.onload=()=>r(m);m.onerror=x;m.src=URL.createObjectURL(b)});
+function ahead(){const c=Math.round(cur*C.fps),d=(vel||to-cur)<0?-1:1,st=Math.max(1,Math.round(Math.abs(vel)*C.fps/60)),want=[c];for(let k=1;k<=10;k++){want.push(c+k*d*st);if(k<4)want.push(c-k*d*st)}
+ if(B.size>16)for(const i of[...B.keys()].sort((a,b)=>Math.abs(b-c)-Math.abs(a-c)).slice(0,B.size-16)){const b=B.get(i);B.delete(i);b.close&&b.close()}
+ for(const i of want){if(busy.size>3)break;if(F[i]&&!B.has(i)&&!busy.has(i)){busy.add(i);unpack(F[i]).then(b=>{B.set(i,b);dirty=true},()=>{F[i]=0}).finally(()=>{busy.delete(i);ahead()})}}}
+const load=async(i,n=0)=>{try{const r=await fetch(name(i));if(!r.ok)throw 0;F[i]=await r.blob();ahead()}catch{if(n<3){await new Promise(r=>setTimeout(r,500*2**n));return load(i,n+1)}}};
+const mixer=document.createElement('canvas'),mg=mixer.getContext('2d');
+// between two frames they are blended, so slow scrolling doesn't step
+function frame(f){let a=Math.min(C.n-1,Math.floor(f+1e-3)),z=a+1;if(!B.has(a)&&B.has(a-1))a--;if(!B.has(z)&&B.has(z+1))z++;const k=(f-a)/(z-a),x=B.get(a),y=B.get(z);if(x&&y&&k>.02){if(mixer.width!==x.width){mixer.width=x.width;mixer.height=x.height}mg.globalAlpha=1;mg.drawImage(x,0,0);mg.globalAlpha=k;mg.drawImage(y,0,0);return mixer}
+ if(x)return x;let n=0,m=1e9;for(const[i,b]of B)if(Math.abs(i-f)<m){m=Math.abs(i-f);n=b}return n}
+// shades: the next one is dragged across the page like a stroke
+const SH=C.shades.list.map((s,i)=>{const b=add($('#pick'),'button',''),d=document.createElement('i');d.style.background=s[1];b.append(d,s[0]);b.setAttribute('aria-pressed',i===0);b.onclick=()=>pick(i);const m=new Image;return{b,m,c:s[1]}});let shade=0,old=0,wipe=1,wt=0;
+function pick(i){if(i===shade)return;old=shade;shade=i;wipe=still?1:0;wt=performance.now();SH.forEach((q,j)=>q.b.setAttribute('aria-pressed',j===i));document.documentElement.style.setProperty('--shade',SH[i].c);dirty=true}
+(async()=>{await load(0);const q=[];for(const s of[16,8,4,2,1])for(let i=0;i<C.n;i+=s)if(!q.includes(i))q.push(i);q.shift();SH.forEach((q,i)=>{q.m.onload=()=>dirty=true;q.m.src=`shade${i}.webp`});await Promise.all(Array.from({length:8},async()=>{while(q.length)await load(q.shift())}))})();
+const focus=t=>mix(mix(mix(mix(mix(C.focus[0],C.focus[1],io(t,1.45,2.15)),C.focus[2],io(t,3.45,4.15)),C.focus[3],io(t,T.set+.1,T.set+1.05)),C.focus[4],io(t,7.5,8.1)),C.focus[5],io(t,9.95,10.6));
+function draw(t){const im=frame((t-C.start)*C.fps);if(!im)return;const w=cv.width,h=cv.height,tall=h>w,iw=im.width,ih=im.height;let s=Math.max(h/ih,w/iw),x=Math.min(0,Math.max(w-iw*s,w/2-iw*s*focus(t)/1600)),y=(h-ih*s)*.85;g.imageSmoothingQuality='high';
+ if(tall){ // phones: liquid and paint fill the screen, the other scenes sit in the lower part with the ground continued upwards
+  const full=Math.max(io(t,1.45,2.15)*(1-io(t,4,4.6)),io(t,7.5,8.1)*(1-io(t,10.42,10.95)));s=mix(mix(w/735*1600/iw,Math.max(h*.58/ih,w/(iw*.56)),io(t,1.45,2.15)),Math.max(h/ih,w/(iw*.56)),full);x=Math.min(0,Math.max(w-iw*s,w/2-iw*s*focus(t)/1600));y=h-ih*s}
+ const put=m=>{if(tall&&y>1){g.drawImage(m,-x/s,0,w/s,3,0,0,w,y+2)}g.drawImage(m,x,y,iw*s,ih*s);if(tall&&y>1){const N=60,st=Math.max(1,Math.round(ih*s*.16/N)),y0=Math.floor(y);for(let j=0;j<N;j++){g.globalAlpha=(1-j/N)**1.5;g.drawImage(m,-x/s,0,w/s,3,0,y0+j*st,w,st)}g.globalAlpha=1}};
+ put(im);if(t>10.55&&(shade||wipe<1)){const A=SH[old].m,Z=SH[shade].m;if(A.width&&Z.width){put(A);const k=wipe<1?io(wipe,0,1):1,e=k*(w+h*.45);g.save();g.beginPath();g.moveTo(0,0);g.lineTo(e,0);for(let j=1;j<=60;j++)g.lineTo(e-h*.4*j/60+Math.sin(j*2.7)*h*.004+Math.sin(j*.9)*h*.006,h*j/60);g.lineTo(0,h);g.closePath();g.clip();put(Z);g.restore()}}
+ const d=cv.clientWidth/w,u=s*iw/1600*d,out=ss(t,1.45,1.8);$('#fit').style.transform=`translate(${x*d}px,${(y-out*h*.5)*d}px) scale(${u})`;$('#hero').style.opacity=1-out;$('#hero').style.visibility=out>.99?'hidden':'visible';
+ // very wide windows: "Say it" gets a little smaller so it stays clear of the menu
+ $('#hero .a').style.transform=tall?'':`scale(${Math.max(.6,cl((386-(88-y*d)/u)/218))})`;
+ // "louder." shows up behind the lipstick, never on top of it
+ const bx=800+100*mix(-7.75,2.9,mix(.34,1,io(t,-.25,1.2)))-135-60;$('#hero .b').style.clipPath=`inset(-20% calc(100% - ${Math.max(0,bx)}px) -20% -5%)`;
+ for(const k in X){const e=$('#'+k),q=X[k],n=ss(t,q[0],q[1]),o=ss(t,q[2],q[3]),v=n*(1-o);e.style.opacity=v;e.style.visibility=v>.01?'visible':'hidden';e.style.transform=k==='mess'?`translateY(${-o*60}px)`:`translateY(${(1-n)*40-o*60}px)`}
+ $('header').classList.toggle('cream',t>1.95&&t<4||t>T.mess+.42);$('#shade').style.opacity=tall?ss(t,1.8,2.2)*(1-ss(t,3.4,3.8)):0}
+const size=()=>{const d=Math.min(2,devicePixelRatio||1),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}range=story.offsetHeight-cv.clientHeight;dirty=true};addEventListener('resize',size);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;size();
+// the picture follows the scroll like a soft spring; once scrolling stops it settles on a whole, sharp frame
+(function tick(now=0){const dt=Math.min(.05,(now-prev)/1000),w=14,q=cl((scrollY-story.offsetTop)/range)*(C.n-1)/C.fps;prev=now;if(q!==goal){goal=q;moved=now}to=now-moved>120?Math.round(q*C.fps)/C.fps:q;
+ if(still||Math.abs(to-cur)<.0015&&Math.abs(vel)<.02){cur=to;vel=0}else{const x=cur-to,a=vel+w*x,e=Math.exp(-w*dt);cur=to+(x+a*dt)*e;vel=(vel-w*a*dt)*e}
+ if(wipe<1){wipe=cl((now-wt)/520);dirty=true}if(dirty||cur!==last){if(cur!==last)ahead();dirty=false;last=cur;draw(cur+C.start)}requestAnimationFrame(tick)})()}
+</script></body></html>

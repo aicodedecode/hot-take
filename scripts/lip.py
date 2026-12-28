@@ -75,10 +75,32 @@ def bullet(R=.60,L=1.9,mat=None,slant=.95,worn=0.):
             a=math.tau*i/seg;rr=(R-fr)*k;x,y=rr*math.cos(a),rr*math.sin(a);V.append((x,y,L-slant*x+.05*(1-k*k)*(1-worn)))
     rows=side+1+fil+cap;F=[(j*seg+i,j*seg+(i+1)%seg,(j+1)*seg+(i+1)%seg,(j+1)*seg+i) for j in range(rows-1) for i in range(seg)]
     return mesh('bullet',V,F,mat=mat or wax(rough=.24,bump=.05,name='bw'))
+def engrave(text,R,z0,mat,size=.3,target_arc=1.66,depth=.012,proud=.6):
+    """the handle, wrapped as gold foil print around the base (radius R+.19), facing -Y. baked to a mesh"""
+    rr=R+.19
+    def build(S):
+        cu=bpy.data.curves.new('t','FONT');cu.body=text;cu.size=S;cu.extrude=depth;cu.align_x='CENTER';cu.align_y='CENTER'
+        o=bpy.data.objects.new('t',cu);bpy.context.scene.collection.objects.link(o)
+        bpy.context.view_layer.update()
+        dg=bpy.context.evaluated_depsgraph_get();me=o.evaluated_get(dg).to_mesh()
+        vs=np.empty(len(me.vertices)*3,np.float32);me.vertices.foreach_get('co',vs);vs=vs.reshape(-1,3)
+        fs=[tuple(q.vertices) for q in me.polygons]
+        o.evaluated_get(dg).to_mesh_clear()
+        bpy.data.objects.remove(o);bpy.data.curves.remove(cu)
+        return vs,fs
+    vs,fs=build(size);w0=float(vs[:,0].max()-vs[:,0].min())
+    if target_arc:
+        S2=size*target_arc/max(w0,1e-6);vs,fs=build(S2)
+    ang=-math.pi/2+vs[:,0]/rr
+    rad=rr+vs[:,2]-depth*(1-proud)
+    return mesh('engrave',np.c_[rad*np.cos(ang),rad*np.sin(ang),vs[:,1]+z0].tolist(),fs,mat=mat)
 def tube(R=.60,body=(.004,.0035,.0035),ch=1.25,bh=3.7):
     """collar (gold) and base (black lacquer) under the bullet, going to -Z."""
     gold=metal((.95,.62,.28),.14,'gold');lq=lacquer(body)
-    a=lathe('collar',fillet([(R+.012,-.25),(R+.012,.02),(R+.075,.02),(R+.075,-ch),(R+.02,-ch)],[0,.02,.025,.02,0]),160,gold);b=lathe('base',fillet([(R+.05,-ch+.1),(R+.19,-ch+.1),(R+.19,-bh),(0,-bh)],[0,.035,.06,0]),160,lq);c=lathe('ring',fillet([(R+.10,-ch+.06),(R+.215,-ch+.06),(R+.215,-ch-.17),(R+.10,-ch-.17)],[0,.02,.02,0]),160,gold);return [a,b,c]
+    a=lathe('collar',fillet([(R+.012,-.25),(R+.012,.02),(R+.075,.02),(R+.075,-ch),(R+.02,-ch)],[0,.02,.025,.02,0]),160,gold);b=lathe('base',fillet([(R+.05,-ch+.1),(R+.19,-ch+.1),(R+.19,-bh),(0,-bh)],[0,.035,.06,0]),160,lq);c=lathe('ring',fillet([(R+.10,-ch+.06),(R+.215,-ch+.06),(R+.215,-ch-.17),(R+.10,-ch-.17)],[0,.02,.02,0]),160,gold);t=None
+    if CFG.get('handle'):
+        zc=((-ch+.1)+(-bh))/2;t=engrave(CFG['handle'],R,zc,gold,size=(bh-ch+.1)*.16)
+    return [a,b,c]+([t] if t else [])
 def lipstick(tip,az,R=.95,L=2.5,mat=None,slant=1.15,lean=0.,body=(.004,.0035,.0035)):
     """Bullet pressed on the page at tip; the tube leans towards azimuth az (radians). lean>0 lifts it onto the front edge."""
     from mathutils import Matrix
@@ -102,8 +124,9 @@ def sun(az,el,power,soft=3.,col=(1,.96,.91)):
     l=bpy.data.lights.new('sun','SUN');l.energy=power;l.angle=math.radians(soft);l.color=col;o=bpy.data.objects.new('sun',l);a,e=math.radians(az),math.radians(el);o.rotation_euler=Vector((math.cos(a)*math.cos(e),math.sin(a)*math.cos(e),math.sin(e))).to_track_quat('Z','Y').to_euler();bpy.context.scene.collection.objects.link(o);return o
 def world(p,c=(1,.97,.94)): w=[n for n in bpy.context.scene.world.node_tree.nodes if n.type=='BACKGROUND'][0];w.inputs[0].default_value=(*c,1);w.inputs[1].default_value=p
 def top_cam(h=26.,f=None,to=(0,0,0)): return camera((to[0],to[1]-.001,h),to,lens=36*h/16,dof=h if f else None,fstop=f or 8)
+
 def grid(name,X,Y,Z,mat):
-    n,m=Z.shape;v=np.stack([X,Y,Z],-1).reshape(-1,3);i=np.arange((n-1)*m).reshape(n-1,m)[:,:-1].ravel();f=np.stack([i,i+1,i+m+1,i+m],-1);return mesh(name,v,f.tolist(),mat=mat)
+    n,m=Z.shape;v=np.stack([X,Y,Z],-1).reshape(-1,3);i=np.arange((n-1)*m).reshape(n-1,m)[:,:-1].ravel();f=np.stack([i,i+1,i+m+1,i+m],-1);return mesh(name,v.tolist(),f.tolist(),mat=mat)
 def melt(A,turn=0.):
     """a pot of molten wax, seen close. turn: how far it has been stirred"""
     n=700;x=np.linspace(-6,6,n);X,Y=np.meshgrid(x,x);r=np.hypot(X,Y)+1e-3;th=np.arctan2(Y,X);rg=np.random.default_rng(4)
